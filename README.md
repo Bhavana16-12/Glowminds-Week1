@@ -17,8 +17,15 @@ This repository contains my Week 1 AI internship practical exercises and documen
 1. Create a virtual environment.
 2. Install dependencies:
 
-   pip install -r requirements.txt
+   `python -m pip install -r requirements.txt`
 
 ## Environment
 
-Copy .env.example to .env and add the required API key.
+Copy `.env.example` to `.env` and add the required API key.
+
+## Completed Tasks
+
+- Gemini API setup
+- Gemini SDK installation
+- API connection test
+- AI response generation
