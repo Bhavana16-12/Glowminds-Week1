@@ -2,7 +2,7 @@
 
 This repository contains my Week 1 AI internship practical exercises and documentation.
 
-## Project Structure
+## Folder setup
 
 - docs/ - Week 1 notes and documentation
 - exercises/ - Practical exercises
