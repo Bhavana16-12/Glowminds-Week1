@@ -1,118 +1,67 @@
+# Prompt Engineering
 
+## What is Prompt Engineering?
+Prompt engineering is the process of designing and improving instructions given to an AI model so that it produces useful, accurate, and relevant responses.
 
-import os
+## Why is it important?
+- It helps the model understand the task clearly.
+- It improves the relevance and structure of responses.
+- It reduces ambiguity and unnecessary output.
+- It helps control the response format, tone, and length.
 
-from dotenv import load\_dotenv
+## Common Prompting Techniques
 
-from google import genai
+### 1. Zero-Shot Prompting
+Give the model a task directly without examples.
 
+Example:
+> Explain Artificial Intelligence to a beginner in simple English.
 
+### 2. Few-Shot Prompting
+Provide a few examples so the model can follow the expected pattern.
 
-load\_dotenv()
+Example:
+> Input: Machine Learning  
+> Output: Computers learning patterns from data.  
+>
+> Input: Cloud Computing  
+> Output: Using internet-based servers to store data and run applications.  
+>
+> Input: Artificial Intelligence  
+> Output:
 
+### 3. Role-Based Prompting
+Ask the model to respond from a particular role or perspective.
 
+Example:
+> Act as a computer science teacher and explain Artificial Intelligence to a beginner.
 
-api\_key = os.getenv("GEMINI\_API\_KEY")
+### 4. Giving Clear Constraints
+Specify requirements such as format, audience, scope, and word limit.
 
+Example:
+> Explain Artificial Intelligence in simple English. Include a definition, three real-world examples, and one analogy. Keep the answer under 150 words.
 
+## Basic Prompt vs Improved Prompt
 
-if not api\_key:
+**Basic prompt:**
+> Explain Artificial Intelligence.
 
-&#x20;   raise ValueError("API key not found!")
+**Improved prompt:**
+> Act as a computer science teacher. Explain Artificial Intelligence to a beginner using simple English. Include a definition, three real-world examples, and one simple analogy. Keep the answer under 150 words.
 
+The improved prompt gives the model a clear role, audience, content requirements, language level, and length limit.
 
+## Best Practices
+- Be specific and clear.
+- Provide context when needed.
+- Break complex tasks into smaller steps.
+- Mention the expected output format.
+- Include examples when a particular response pattern is required.
+- Review and refine prompts based on the output.
 
-client = genai.Client(api\_key=api\_key)
+## Practical Exercise
+The prompt comparison implementation is available in `exercises/05_prompt_comparison.py`. It compares basic, improved, and few-shot prompts using the Gemini API.
 
-
-
-prompts = {
-
-&#x20;   "Basic Prompt": """
-
-&#x20;   Explain Artificial Intelligence.
-
-&#x20;   """,
-
-
-
-&#x20;   "Improved Prompt": """
-
-&#x20;   Act as a computer science teacher.
-
-&#x20;   Explain Artificial Intelligence to a beginner.
-
-&#x20;   Use simple English.
-
-&#x20;   Include:
-
-&#x20;   1. Definition
-
-&#x20;   2. Three real-world examples
-
-&#x20;   3. One simple analogy
-
-&#x20;   Keep the answer under 150 words.
-
-&#x20;   """,
-
-
-
-&#x20;   "Few-Shot Prompt": """
-
-&#x20;   Convert technical terms into simple explanations.
-
-
-
-&#x20;   Examples:
-
-&#x20;   Input: Machine Learning
-
-&#x20;   Output: Computers learning patterns from data.
-
-
-
-&#x20;   Input: Cloud Computing
-
-&#x20;   Output: Using internet-based servers to store
-
-&#x20;   data and run applications.
-
-
-
-&#x20;   Now explain:
-
-&#x20;   Input: Artificial Intelligence
-
-&#x20;   Output:
-
-&#x20;   """
-
-}
-
-
-
-for name, prompt in prompts.items():
-
-&#x20;   print("\\n" + "=" \* 50)
-
-&#x20;   print(name)
-
-&#x20;   print("=" \* 50)
-
-
-
-&#x20;   response = client.models.generate\_content(
-
-&#x20;       model="gemini-3.5-flash-lite",
-
-&#x20;       contents=prompt
-
-&#x20;   )
-
-
-
-&#x20;   print(response.text)
-
-
-
+## Conclusion
+Good prompts guide AI models toward more useful and consistent outputs. Prompt engineering is an important skill for building reliable AI applications.
