@@ -1,62 +1,35 @@
-\# Text Embeddings and Semantic Similarity
+# Text Embeddings and Semantic Similarity
 
+## 1. Text Embeddings
 
+**Objective:** Convert text into numerical vectors using Gemini AI.
 
-\## 1. Text Embeddings
+**Model:** `gemini-embedding-001`
 
+**Concept:** Embeddings represent the semantic meaning of text as numerical vectors. Texts with related meanings often have vectors that are close in the embedding space.
 
+**Practical:** Run `python exercises/embeddings_test.py`.
 
-\*\*Objective:\*\* Convert text into numerical vectors using Gemini AI.
+**Observed in the practical:**
+- Generated embeddings for three sample sentences.
+- Converted each sentence into a numerical vector.
+- Displayed each vector's dimensions and first five values.
 
+## 2. Semantic Similarity
 
+**Objective:** Compare the meaning of two sentences.
 
-\*\*Model:\*\* gemini-embedding-001
+**Technique:** Cosine similarity.
 
+**Concept:** Cosine similarity compares the direction of two vectors. A higher score generally indicates greater semantic similarity.
 
+**Practical:** Run `python exercises/similarity_test.py`.
 
-\*\*Concept:\*\* Embeddings represent the meaning of text as numerical vectors.
+**Observed in the practical:**
+- Compared sentences with related meanings.
+- Compared sentences with a different topic.
+- Displayed pairwise similarity scores.
 
+## Conclusion
 
-
-\*\*Observation:\*\*
-
-\- Generated embeddings for three sentences.
-
-\- Each sentence was converted into a numerical vector.
-
-\- Vector dimensions and sample values were displayed.
-
-
-
-\## 2. Semantic Similarity
-
-
-
-\*\*Objective:\*\* Compare the meaning of two sentences.
-
-
-
-\*\*Technique:\*\* Cosine Similarity
-
-
-
-\*\*Concept:\*\* Cosine similarity measures how similar two vectors are based on their direction.
-
-
-
-\*\*Observation:\*\*
-
-\- Compared sentences with similar meanings.
-
-\- Compared sentences with different meanings.
-
-\- Displayed similarity scores.
-
-
-
-\## Conclusion
-
-
-
-Text embeddings convert text into numerical representations. Semantic similarity helps identify how closely two sentences are related in meaning.
-
+Text embeddings convert text into numerical representations. Cosine similarity helps estimate how closely two pieces of text are related in meaning. The practical scripts demonstrate embedding generation and vector comparison using Gemini.
